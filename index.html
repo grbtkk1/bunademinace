@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виберіть iPhone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white rounded-2xl shadow-xl p-8 max-w-lg w-full text-center">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">Виберіть модель iPhone</h1>
+        <p class="text-gray-600 mb-8">Оберіть модель, щоб переглянути основні характеристики, зображення та орієнтовну ціну.</p>
+
+        <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 mb-8">
+            <label for="iphone-model" class="text-lg font-medium text-gray-700">Модель:</label>
+            <select id="iphone-model" class="block w-full md:w-auto px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200">
+                <option value="iphone-15-pro-max">iPhone 15 Pro Max</option>
+                <option value="iphone-15">iPhone 15</option>
+                <option value="iphone-14-pro">iPhone 14 Pro</option>
+                <option value="iphone-14">iPhone 14</option>
+                <option value="iphone-13">iPhone 13</option>
+                <option value="iphone-13-mini">iPhone 13 mini</option>
+                <option value="iphone-se">iPhone SE (3-го покоління)</option>
+            </select>
+            <button onclick="showDetails()" class="w-full md:w-auto px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200">
+                Показати деталі
+            </button>
+        </div>
+
+        <div id="details-box" class="bg-gray-100 rounded-xl p-6 text-left min-h-[150px] transition-all duration-300 transform scale-95 opacity-0">
+            <!-- Details will be displayed here dynamically -->
+        </div>
+    </div>
+
+    <script>
+        const iphoneDetails = {
+            'iphone-15-pro-max': {
+                name: 'iPhone 15 Pro Max',
+                description: 'Титан. Надзвичайно міцний і легкий. Процесор A17 Bionic. Найпотужніша система камер Pro.',
+                price: 'Від ₴50 000',
+                image: 'https://placehold.co/400x400/1e293b/ffffff?text=iPhone+15+Pro+Max'
+            },
+            'iphone-15': {
+                name: 'iPhone 15',
+                description: 'Динамічний острів. Камера 48 МП. USB‑C. Яскравіший дисплей.',
+                price: 'Від ₴35 000',
+                image: 'https://placehold.co/400x400/a855f7/ffffff?text=iPhone+15'
+            },
+            'iphone-14-pro': {
+                name: 'iPhone 14 Pro',
+                description: 'Інноваційний Dynamic Island. Камера 48 МП. Постійно увімкнений дисплей.',
+                price: 'Від ₴45 000',
+                image: 'https://placehold.co/400x400/4c1d95/ffffff?text=iPhone+14+Pro'
+            },
+            'iphone-14': {
+                name: 'iPhone 14',
+                description: 'Весь день роботи від акумулятора. Камера з технологією Photonic Engine. Виявлення аварій.',
+                price: 'Від ₴30 000',
+                image: 'https://placehold.co/400x400/3b82f6/ffffff?text=iPhone+14'
+            },
+            'iphone-13': {
+                name: 'iPhone 13',
+                description: 'Швидкий чіп A15 Bionic. Яскравий дисплей Super Retina XDR. Найдосконаліша система двох камер.',
+                price: 'Від ₴25 000',
+                image: 'https://placehold.co/400x400/fbbf24/ffffff?text=iPhone+13'
+            },
+            'iphone-13-mini': {
+                name: 'iPhone 13 mini',
+                description: 'Надкомпактний дизайн. Яскравий дисплей. Режим «Кіноефект».',
+                price: 'Від ₴22 000',
+                image: 'https://placehold.co/400x400/ef4444/ffffff?text=iPhone+13+mini'
+            },
+            'iphone-se': {
+                name: 'iPhone SE (3-го покоління)',
+                description: 'Потужний чип A15 Bionic. Підтримка 5G. Компактний дизайн. Домашня кнопка.',
+                price: 'Від ₴18 000',
+                image: 'https://placehold.co/400x400/22c55e/ffffff?text=iPhone+SE'
+            }
+        };
+
+        function showDetails() {
+            const selectElement = document.getElementById('iphone-model');
+            const detailsBox = document.getElementById('details-box');
+            const selectedModel = selectElement.value;
+            const details = iphoneDetails[selectedModel];
+
+            if (details) {
+                detailsBox.innerHTML = `
+                    <div class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6">
+                        <img src="${details.image}" alt="${details.name}" class="w-40 h-40 rounded-lg shadow-md mb-4 md:mb-0">
+                        <div>
+                            <h2 class="text-2xl font-semibold text-gray-800 mb-2">${details.name}</h2>
+                            <p class="text-gray-600 mb-2">${details.description}</p>
+                            <p class="font-bold text-lg text-blue-600">Ціна: ${details.price}</p>
+                        </div>
+                    </div>
+                `;
+                detailsBox.classList.remove('opacity-0', 'scale-95');
+                detailsBox.classList.add('opacity-100', 'scale-100');
+            } else {
+                detailsBox.innerHTML = '<p class="text-gray-500">Будь ласка, виберіть модель.</p>';
+                detailsBox.classList.remove('opacity-100', 'scale-100');
+                detailsBox.classList.add('opacity-0', 'scale-95');
+            }
+        }
+    </script>
+</body>
+</html>
